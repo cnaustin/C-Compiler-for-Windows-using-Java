@@ -7,3 +7,4 @@ target/
 *.s
 *.i
 a.out
+*.c

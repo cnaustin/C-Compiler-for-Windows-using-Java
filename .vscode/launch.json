@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Test Lexer (--lex return_2.c)",
+            "request": "launch",
+            "mainClass": "com.ccompiler.Main",
+            "args": ["--lex", "return_2.c"]
+        }
+    ]
+}
