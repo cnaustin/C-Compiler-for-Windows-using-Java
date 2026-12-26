@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Test Parser (--parse return_2.c)",
+            "request": "launch",
+            "mainClass": "com.ccompiler.Main",
+            "args": ["--parse", "return_2.c"]
+        },
+        {
+            "type": "java",
             "name": "Test Lexer (--lex return_2.c)",
             "request": "launch",
             "mainClass": "com.ccompiler.Main",

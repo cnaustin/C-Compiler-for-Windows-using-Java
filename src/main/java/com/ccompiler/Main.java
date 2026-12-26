@@ -2,7 +2,7 @@
  * File:        Main.java
  * Author:      Christina Austin
  * Date:        12/26/2026
- * Version:     1.1.0
+ * Version:     1.2.0
  * Description: Entry point and compiler driver for the C Compiler for Windows
  *              using Java, based on Nora Sandler's "Writing a C Compiler".
  *
@@ -11,11 +11,15 @@
  *                      and argument parsing for compiler stage flags.
  * 12/26/2026 - 1.1.0 - Added GCC preprocessing (gcc -E -P) via ProcessBuilder
  *                      and wired Lexer execution for the --lex stage flag.
+ * 12/26/2026 - 1.2.0 - Wired recursive-descent Parser execution for the --parse
+ *                      stage flag.
  */
 package com.ccompiler;
 
 import com.ccompiler.lexer.Lexer;
 import com.ccompiler.lexer.Token;
+import com.ccompiler.parser.Ast.Program;
+import com.ccompiler.parser.Parser;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -82,8 +86,17 @@ public class Main {
                 return;
             }
 
+            // Parsing: build the C Abstract Syntax Tree (AST) from tokens
+            Parser parser = new Parser(tokens);
+            Program ast = parser.parseProgram();
+
+            if (stage.equals("--parse")) {
+                System.out.println(ast);
+                return;
+            }
+
             // Placeholder message for subsequent stages not yet implemented
-            System.out.println("Lexing succeeded (" + tokens.size() + " tokens). Next stage: " + stage);
+            System.out.println("Parsing succeeded (" + ast + "). Next stage: " + stage);
 
         } 
         catch (Exception e) {

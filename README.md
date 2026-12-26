@@ -30,7 +30,7 @@ java -jar target\mycc.jar [--lex|--parse|--codegen|-S] path\(\to\program.\)c
 * [x] **Project & CLI Driver Setup:** Maven build configuration (`pom.xml`) and command-line flag parsing (`--lex`, `--parse`, `--codegen`, `-S`).
 * [x] **Preprocessor Integration:** Invoke `gcc -E -P` via `ProcessBuilder` to strip comments and directives into a temporary `.i` file.
 * [x] **Lexer (`com.ccompiler.lexer`):** Scan preprocessed C source text into `Token` records (`TokenType` + lexeme) using anchored regex rules with word boundaries (`\b`), rejecting invalid tokens.
-* [ ] **Parser (`com.ccompiler.parser`):** Recursive-descent parser building a C Abstract Syntax Tree (`Program` → `Function` → `Return` → `Constant`).
+* [x] **Parser (`com.ccompiler.parser`):** Recursive-descent parser building a C Abstract Syntax Tree (`Program` → `Function` → `Return` → `Constant`).
 * [ ] **Code Generation (`com.ccompiler.codegen`):** Lower the C AST into an x86-64 Assembly AST (`Mov`, `Ret`, `Imm`, `Register`).
 * [ ] **Code Emission & Linking (`com.ccompiler.emit`):** Emit AT&T syntax assembly (`.s`) and invoke `gcc` to produce a Windows executable (`.exe`).
 
