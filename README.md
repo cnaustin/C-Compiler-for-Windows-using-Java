@@ -31,8 +31,8 @@ java -jar target\mycc.jar [--lex|--parse|--codegen|-S] path\(\to\program.\)c
 * [x] **Preprocessor Integration:** Invoke `gcc -E -P` via `ProcessBuilder` to strip comments and directives into a temporary `.i` file.
 * [x] **Lexer (`com.ccompiler.lexer`):** Scan preprocessed C source text into `Token` records (`TokenType` + lexeme) using anchored regex rules with word boundaries (`\b`), rejecting invalid tokens.
 * [x] **Parser (`com.ccompiler.parser`):** Recursive-descent parser building a C Abstract Syntax Tree (`Program` → `Function` → `Return` → `Constant`).
-* [ ] **Code Generation (`com.ccompiler.codegen`):** Lower the C AST into an x86-64 Assembly AST (`Mov`, `Ret`, `Imm`, `Register`).
-* [ ] **Code Emission & Linking (`com.ccompiler.emit`):** Emit AT&T syntax assembly (`.s`) and invoke `gcc` to produce a Windows executable (`.exe`).
+* [x] **Code Generation (`com.ccompiler.codegen`):** Lower the C AST into an x86-64 Assembly AST (`Mov`, `Ret`, `Imm`, `Register`).
+* [x] **Code Emission & Linking (`com.ccompiler.emit`):** Emit AT&T syntax assembly (`.s`) and invoke `gcc` to produce a Windows executable (`.exe`).
 
 ## Author & Credits
 

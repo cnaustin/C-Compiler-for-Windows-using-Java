@@ -8,3 +8,4 @@ target/
 *.i
 a.out
 *.c
+*.exe

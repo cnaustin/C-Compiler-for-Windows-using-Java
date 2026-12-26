@@ -1,11 +1,58 @@
+/*
+ * File:        launch.json
+ * Author:      Christina Austin
+ * Date:        12/26/2026
+ * Version:     1.0.0
+ * Description: VS Code Run and Debug (F5) launch profiles for testing each stage
+ *              of the Java C compiler without typing terminal commands.
+ */
 {
+    // Schema version required by VS Code's debugger engine
     "version": "0.2.0",
+
+    // List of debug profiles shown in the Run and Debug dropdown menu
     "configurations": [
+        {
+            // Uses Extension Pack for Java debugger
+            "type": "java",
+
+            // Label shown in VS Code's Run and Debug dropdown
+            "name": "Test Full Pipeline (return_2.c)",
+
+            // Launches a new JVM process
+            "request": "launch",
+
+            // Entry point class containing public static void main(String[] args)
+            "mainClass": "com.ccompiler.Main",
+
+            // Passed directly into Main.main(args); no stage flag builds return_2.exe
+            "args": ["return_2.c"]
+        },
+        {
+            "type": "java",
+            "name": "Test Assembly (-S return_2.c)",
+            "request": "launch",
+            "mainClass": "com.ccompiler.Main",
+
+            // Stops after emitting AT&T assembly to return_2.s
+            "args": ["-S", "return_2.c"]
+        },
+        {
+            "type": "java",
+            "name": "Test CodeGen (--codegen return_2.c)",
+            "request": "launch",
+            "mainClass": "com.ccompiler.Main",
+
+            // Stops after lowering the C AST into the x86-64 Assembly AST
+            "args": ["--codegen", "return_2.c"]
+        },
         {
             "type": "java",
             "name": "Test Parser (--parse return_2.c)",
             "request": "launch",
             "mainClass": "com.ccompiler.Main",
+
+            // Stops after building the C Abstract Syntax Tree (AST)
             "args": ["--parse", "return_2.c"]
         },
         {
@@ -13,6 +60,8 @@
             "name": "Test Lexer (--lex return_2.c)",
             "request": "launch",
             "mainClass": "com.ccompiler.Main",
+
+            // Stops after scanning preprocessed C code into Token records
             "args": ["--lex", "return_2.c"]
         }
     ]

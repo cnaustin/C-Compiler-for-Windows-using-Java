@@ -2,7 +2,7 @@
  * File:        Main.java
  * Author:      Christina Austin
  * Date:        12/26/2026
- * Version:     1.2.0
+ * Version:     1.3.0
  * Description: Entry point and compiler driver for the C Compiler for Windows
  *              using Java, based on Nora Sandler's "Writing a C Compiler".
  *
@@ -13,9 +13,14 @@
  *                      and wired Lexer execution for the --lex stage flag.
  * 12/26/2026 - 1.2.0 - Wired recursive-descent Parser execution for the --parse
  *                      stage flag.
+ * 12/26/2026 - 1.3.0 - Completed Chapter 1 pipeline with CodeGen (--codegen),
+ *                      CodeEmitter (-S), and GCC executable linking.
  */
 package com.ccompiler;
 
+import com.ccompiler.codegen.AsmAst.AsmProgram;
+import com.ccompiler.codegen.CodeGen;
+import com.ccompiler.emit.CodeEmitter;
 import com.ccompiler.lexer.Lexer;
 import com.ccompiler.lexer.Token;
 import com.ccompiler.parser.Ast.Program;
@@ -70,6 +75,8 @@ public class Main {
 
         // .i is the standard file extension for preprocessed C source code
         Path preprocessedPath = Path.of(baseName + ".i");
+        Path assemblyPath = Path.of(baseName + ".s");
+        Path outputPath = Path.of(isWindows() ? baseName + ".exe" : baseName);
 
         try {
             // Run GCC preprocessor to strip comments and expand directives
@@ -95,8 +102,27 @@ public class Main {
                 return;
             }
 
-            // Placeholder message for subsequent stages not yet implemented
-            System.out.println("Parsing succeeded (" + ast + "). Next stage: " + stage);
+            // Code generation: lower the C AST into an x86-64 Assembly AST
+            CodeGen codeGen = new CodeGen();
+            AsmProgram asmAst = codeGen.generate(ast);
+
+            if (stage.equals("--codegen")) {
+                System.out.println(asmAst);
+                return;
+            }
+
+            // Code emission: write AT&T syntax assembly to the .s output file
+            CodeEmitter emitter = new CodeEmitter();
+            String assemblyText = emitter.emit(asmAst);
+            Files.writeString(assemblyPath, assemblyText);
+
+            // Stop here if the user requested assembly output only (-S)
+            if (stage.equals("-S"))
+                return;
+
+            // Assemble and link the .s file into an executable binary via GCC
+            runCommand(List.of("gcc", assemblyPath.toString(), "-o", outputPath.toString()));
+            Files.deleteIfExists(assemblyPath);
 
         } 
         catch (Exception e) {
@@ -136,5 +162,15 @@ public class Main {
         
         if (exitCode != 0)
             throw new RuntimeException("Command failed (" + exitCode + "): " + String.join(" ", command));
+    }
+
+    /**
+     * <summary>
+     * Determines whether the compiler is currently running on Windows.
+     * </summary>
+     * <returns>True if the host operating system is Windows; otherwise, false.</returns>
+     */
+    private static boolean isWindows() {
+        return System.getProperty("os.name", "").toLowerCase().contains("win");
     }
 }
